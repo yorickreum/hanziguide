@@ -2620,3 +2620,43 @@ table,
 .mobile-language-switch a {
   border-radius: $ui-radius;
 }
+
+.worksheet-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+  gap: 24px;
+  align-items: start;
+  margin: 24px 0;
+}
+.worksheet-workspace .pronunciation-guide-card { margin: 0; }
+.worksheet-actions, .worksheet-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.worksheet-page textarea { font-size: 24px; resize: vertical; }
+.worksheet-page #worksheet-help { font-size: 13px; margin: 8px 0 18px; }
+.worksheet-preview { text-align: center; }
+.worksheet-preview figcaption { font-weight: 600; }
+.worksheet-diagram { min-height: 240px; margin: 16px auto; font-size: 120px; }
+.worksheet-diagram svg { max-width: 100%; height: auto; }
+.worksheet-tracing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 16px 0;
+  border-top: 1px solid $border-color;
+  border-left: 1px solid $border-color;
+}
+.worksheet-tracing span {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  color: #bdbdbd;
+  border-right: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
+}
+@media (max-width: 767px) {
+  .worksheet-workspace { grid-template-columns: minmax(0, 1fr); }
+}

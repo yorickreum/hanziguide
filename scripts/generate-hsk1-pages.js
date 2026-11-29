@@ -507,6 +507,7 @@ function renderHskPage(context) {
   content.push('</details>');
   content.push('<section class="reference-section hsk-continue">');
   content.push('<h2>Continue Learning</h2>');
+  content.push('<p><a href="/worksheets/">Create printable Chinese handwriting worksheets</a> from characters you want to practise.</p>');
   content.push('<div><a href="/">Practice Stroke Order <span aria-hidden="true">→</span></a><a href="/howto/radicals/">Explore Radicals <span aria-hidden="true">→</span></a><button type="button" id="hsk-random-character">Random Character Practice <span aria-hidden="true">→</span></button></div>');
   content.push('</section>');
   content.push('</main>');

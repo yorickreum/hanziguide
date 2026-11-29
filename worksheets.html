@@ -1,0 +1,80 @@
+---
+layout: default
+title: Free Chinese Handwriting Worksheet Generator – Printable PDF
+description: Create free Chinese character writing worksheets with numbered stroke order, tracing boxes, Pinyin and Jyutping. Preview your characters and download an A4 or US Letter PDF.
+permalink: /worksheets/
+lang: en
+js: /assets/js/worksheets.js
+module: true
+adsense: false
+---
+<main class="container pronunciation-guide worksheet-page" id="worksheets">
+  <header>
+    <p class="pronunciation-guide-kicker">From screen to paper</p>
+    <h1>Chinese handwriting worksheet generator</h1>
+    <p class="lead">Turn simplified or traditional Chinese characters into printable practice sheets. Each character gets its own page with numbered stroke directions, light tracing characters, and empty writing boxes.</p>
+  </header>
+
+  <div class="worksheet-workspace">
+    <section class="pronunciation-guide-card" aria-labelledby="worksheet-form-title">
+      <h2 id="worksheet-form-title">Create your worksheet</h2>
+      <form id="worksheet-form">
+        <label for="worksheet-characters">Chinese characters</label>
+        <textarea id="worksheet-characters" class="form-control" rows="2" maxlength="48" aria-describedby="worksheet-help" required>你好</textarea>
+        <p id="worksheet-help" class="text-muted">Enter up to 12 characters. Spaces and line breaks are welcome; leave out punctuation and Latin letters. Characters are printed as entered, including repeats.</p>
+        <label for="worksheet-size">Paper size</label>
+        <select id="worksheet-size" class="form-control">
+          <option value="a4">A4</option>
+          <option value="letter">US Letter</option>
+        </select>
+        <div class="worksheet-actions">
+          <button class="btn btn-default" id="worksheet-preview-button" type="button">Update preview</button>
+          <button class="btn btn-primary" id="worksheet-download" type="submit">Download PDF</button>
+        </div>
+        <p id="worksheet-status" role="status" aria-live="polite"></p>
+      </form>
+      <noscript><p>Enable JavaScript to preview characters and create a PDF in your browser. You can still read the examples and writing tips below.</p></noscript>
+      <p><a href="/#%E4%BD%A0%E5%A5%BD" id="worksheet-practice">Practise these characters on screen</a></p>
+    </section>
+
+    <figure class="worksheet-preview pronunciation-guide-card" aria-labelledby="worksheet-preview-title">
+      <figcaption id="worksheet-preview-title">First-character preview</figcaption>
+      <div id="worksheet-diagram" class="worksheet-diagram" aria-label="Stroke order preview">你</div>
+      <div class="worksheet-tracing" aria-hidden="true"><span>你</span><span>你</span><span></span><span></span><span></span><span></span></div>
+      <p class="text-muted" id="worksheet-preview-note">The PDF includes one numbered diagram and a full writing grid per character. The preview shows the first character.</p>
+    </figure>
+  </div>
+
+  <section aria-labelledby="worksheet-examples-title">
+    <h2 id="worksheet-examples-title">Try a printable example</h2>
+    <p>Choose an example to preview it here, then download the PDF. No account is needed.</p>
+    <div class="worksheet-examples">
+      <button class="btn btn-default" type="button" data-worksheet-example="一二三">Numbers: 一 二 三</button>
+      <button class="btn btn-default" type="button" data-worksheet-example="你好谢谢">Useful words: 你好 谢谢</button>
+      <button class="btn btn-default" type="button" data-worksheet-example="學習漢字">Traditional: 學習漢字</button>
+    </div>
+    <p><a href="/pdf.html#%E4%B8%80%E4%BA%8C%E4%B8%89">Generate the sample PDF for 一二三 directly</a>, or find characters in the <a href="/hsk-1-characters/">HSK 1 character list</a>.</p>
+  </section>
+
+  <section aria-labelledby="worksheet-use-title">
+    <h2 id="worksheet-use-title">How to use your Chinese writing sheets</h2>
+    <ol>
+      <li>Watch a character in the <a href="/">stroke-order practice tool</a> before writing.</li>
+      <li>Follow the numbered arrows in the worksheet diagram, then trace the light characters in the first row.</li>
+      <li>Write from memory in the empty boxes. Keep the character centred and compare its proportions with the model.</li>
+      <li>Return to the animation when a stroke feels unclear. The <a href="/howto/stroke-order/">Chinese stroke-order rules</a> explain common patterns.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="worksheet-questions-title">
+    <h2 id="worksheet-questions-title">About the printable worksheets</h2>
+    <h3>Can I use simplified and traditional characters?</h3>
+    <p>Yes. Paste the form you want to practise: 学 and 學 produce different pages. This generator does not convert between forms. Stroke data must be available for every character in your list.</p>
+    <h3>Are Mandarin and Cantonese readings included?</h3>
+    <p>The PDF includes Pinyin and Jyutping when the pronunciation libraries provide them. A character can have several readings; check the intended word with your teacher or dictionary. The preview focuses on handwriting.</p>
+    <h3>Can teachers share the practice?</h3>
+    <p>You can print the sheets for a lesson and share an <a href="/tutor/">interactive practice link</a> with students. Each PDF page links back to practice for its character. Use short groups of characters for manageable homework.</p>
+    <h3>What if a character will not load?</h3>
+    <p>Some rare characters have no stroke data. Try the characters separately to identify the missing one. If the download fails, your input stays in the form so you can edit and retry.</p>
+  </section>
+</main>

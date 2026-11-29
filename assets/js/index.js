@@ -184,7 +184,10 @@ function isXrayModeOn() {
 }
 
 function syncXrayViewVisibility() {
-  $('.xray-stroke-view').toggle(isXrayModeOn());
+  var visible = isXrayModeOn();
+  $('.xray-stroke-view').each(function() {
+    if (visible && this.renderStrokeDiagram) this.renderStrokeDiagram();
+  }).toggle(visible);
 }
 
 function renderXrayStrokeView(charData, targetEl, size) {
@@ -192,16 +195,22 @@ function renderXrayStrokeView(charData, targetEl, size) {
     return;
   }
 
-  targetEl.innerHTML = '';
-  var svg = buildStrokeDiagramSvg(charData, {
-    ...XRAY_DIAGRAM_OPTIONS,
-    diagramPx: size - 10 // Match the animation writer's 5px padding.
-  });
-  svg.classList.add('xray-stroke-svg');
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'Stroke order numbers and direction arrows');
-  targetEl.appendChild(svg);
-  syncXrayViewVisibility();
+  // Keep the extra stroke diagram out of the DOM until it is requested.
+  targetEl.renderStrokeDiagram = function() {
+    if (targetEl.firstChild) return;
+    var svg = buildStrokeDiagramSvg(charData, {
+      ...XRAY_DIAGRAM_OPTIONS,
+      diagramPx: size - 10
+    });
+    svg.classList.add('xray-stroke-svg');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Stroke order numbers and direction arrows');
+    targetEl.appendChild(svg);
+  };
+  if (isXrayModeOn()) {
+    targetEl.renderStrokeDiagram();
+    targetEl.style.display = 'block';
+  }
 }
 
 // Initialize OpenCC converters
