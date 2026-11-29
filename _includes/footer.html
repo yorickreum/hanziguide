@@ -38,7 +38,7 @@
     <script src="/assets/cdn/svg2pdf/svg2pdf.umd.min.js"></script>
   {% endif %}
   {% if page.module %}
-    <script type="module" src="{{ page.js }}{% if page.js contains 'assets/js/index.js' %}?v=lazy-stroke-diagrams-1{% elsif page.js contains 'pronunciation-guide.js' %}?v=pronunciation-switch-1{% elsif page.js contains 'tone-quiz.js' %}?v=learning-metrics-1{% endif %}"></script>
+    <script type="module" src="{{ page.js }}{% if page.js contains 'assets/js/index.js' %}?v=lazy-stroke-diagrams-1{% elsif page.js contains 'worksheets.js' %}?v=reading-options-1{% elsif page.js contains 'pronunciation-guide.js' %}?v=pronunciation-switch-1{% elsif page.js contains 'tone-quiz.js' %}?v=learning-metrics-1{% endif %}"></script>
   {% else %}
     <script type="application/javascript" src="{{ page.js }}?v=learning-metrics-1"></script>
   {% endif %}

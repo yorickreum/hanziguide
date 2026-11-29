@@ -46,13 +46,13 @@ function getHanziWriter() {
   return window.HanziWriter;
 }
 
-function getPronunciationLine(char) {
+export function getPronunciationLine(char, options = {}) {
   const parts = [];
-  if (window.pinyinPro && typeof window.pinyinPro.pinyin === "function") {
+  if (options.showPinyin !== false && window.pinyinPro && typeof window.pinyinPro.pinyin === "function") {
     const pinyinText = window.pinyinPro.pinyin(char);
     if (pinyinText) parts.push(`Pinyin: ${pinyinText}`);
   }
-  if (window.ToJyutping && typeof window.ToJyutping.getJyutpingText === "function") {
+  if (options.showJyutping !== false && window.ToJyutping && typeof window.ToJyutping.getJyutpingText === "function") {
     const jyutpingText = window.ToJyutping.getJyutpingText(char);
     if (jyutpingText) parts.push(`Jyutping: ${jyutpingText}`);
   }
@@ -453,7 +453,7 @@ export async function generateHanziPracticePdf(options = {}) {
     doc.setLineWidth(0.5);
     doc.line(headingX, headingY + 2, headingX + underlineWidth, headingY + 2);
 
-    const pronunciationLine = getPronunciationLine(char);
+    const pronunciationLine = getPronunciationLine(char, opts);
     if (pronunciationLine) {
       doc.setFontSize(10);
       doc.setTextColor(110, 110, 110);

@@ -46,3 +46,22 @@ test('unused X-ray diagrams stay unrendered and are reused after toggling', () =
   enabled = true; context.syncXrayViewVisibility();
   assert.equal(builds, 6, 'switching modes reuses existing diagrams');
 });
+
+test('worksheet readings support both, either, or neither and preserve legacy defaults', () => {
+  const source = fs.readFileSync(path.join(root, 'assets/js/hanzi_practice_pdf.js'), 'utf8');
+  const fn = source.slice(source.indexOf('export function getPronunciationLine('), source.indexOf('async function loadFontBase64(')).replace('export ', '');
+  let pinyinCalls = 0, jyutpingCalls = 0;
+  const context = { window: {
+    pinyinPro: { pinyin() { pinyinCalls++; return 'nǐ'; } },
+    ToJyutping: { getJyutpingText() { jyutpingCalls++; return 'nei5'; } }
+  }};
+  vm.runInNewContext(fn, context);
+  assert.equal(context.getPronunciationLine('你'), 'Pinyin: nǐ   Jyutping: nei5');
+  assert.equal(context.getPronunciationLine('你', { showJyutping: false }), 'Pinyin: nǐ');
+  assert.equal(context.getPronunciationLine('你', { showPinyin: false }), 'Jyutping: nei5');
+  const previous = [pinyinCalls, jyutpingCalls];
+  assert.equal(context.getPronunciationLine('你', { showPinyin: false, showJyutping: false }), '');
+  assert.deepEqual([pinyinCalls, jyutpingCalls], previous, 'disabled readings do not invoke the libraries');
+  delete context.window.ToJyutping;
+  assert.equal(context.getPronunciationLine('你', { showPinyin: false }), '');
+});

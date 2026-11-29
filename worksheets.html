@@ -27,6 +27,11 @@ adsense: false
           <option value="a4">A4</option>
           <option value="letter">US Letter</option>
         </select>
+        <fieldset class="worksheet-reading-options">
+          <legend>Pronunciation on the worksheet</legend>
+          <label><input type="checkbox" id="worksheet-pinyin" checked> <span>Pinyin (Mandarin)</span></label>
+          <label><input type="checkbox" id="worksheet-jyutping" checked> <span>Jyutping (Cantonese)</span></label>
+        </fieldset>
         <div class="worksheet-actions">
           <button class="btn btn-default" id="worksheet-preview-button" type="button">Update preview</button>
           <button class="btn btn-primary" id="worksheet-download" type="submit">Download PDF</button>
@@ -40,6 +45,7 @@ adsense: false
     <figure class="worksheet-preview pronunciation-guide-card" aria-labelledby="worksheet-preview-title">
       <figcaption id="worksheet-preview-title">First-character preview</figcaption>
       <div id="worksheet-diagram" class="worksheet-diagram" aria-label="Stroke order preview">你</div>
+      <p id="worksheet-readings" class="worksheet-readings" aria-live="polite"></p>
       <div class="worksheet-tracing" aria-hidden="true"><span>你</span><span>你</span><span></span><span></span><span></span><span></span></div>
       <p class="text-muted" id="worksheet-preview-note">The PDF includes one numbered diagram and a full writing grid per character. The preview shows the first character.</p>
     </figure>
@@ -71,7 +77,7 @@ adsense: false
     <h3>Can I use simplified and traditional characters?</h3>
     <p>Yes. Paste the form you want to practise: 学 and 學 produce different pages. This generator does not convert between forms. Stroke data must be available for every character in your list.</p>
     <h3>Are Mandarin and Cantonese readings included?</h3>
-    <p>The PDF includes Pinyin and Jyutping when the pronunciation libraries provide them. A character can have several readings; check the intended word with your teacher or dictionary. The preview focuses on handwriting.</p>
+    <p>Select Pinyin, Jyutping, both, or neither using the checkboxes above. The preview and PDF include the selected readings when available. A character can have several readings; check the intended word with your teacher or dictionary.</p>
     <h3>Can teachers share the practice?</h3>
     <p>You can print the sheets for a lesson and share an <a href="/tutor/">interactive practice link</a> with students. Each PDF page links back to practice for its character. Use short groups of characters for manageable homework.</p>
     <h3>What if a character will not load?</h3>

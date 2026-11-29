@@ -2660,3 +2660,9 @@ table,
 @media (max-width: 767px) {
   .worksheet-workspace { grid-template-columns: minmax(0, 1fr); }
 }
+
+.worksheet-reading-options { border: 0; padding: 0; margin: 20px 0 0; }
+.worksheet-reading-options legend { font-size: 14px; font-weight: 600; border: 0; margin-bottom: 8px; }
+.worksheet-reading-options label { display: inline-flex; align-items: center; gap: 6px; margin: 0 16px 8px 0; }
+.worksheet-reading-options input { margin: 0; }
+.worksheet-readings { font-size: 14px; min-height: 20px; }
