@@ -13,6 +13,7 @@ var cedictSeq = 0;
 var translationInfoEl = null;
 import { createSpeechButton, refreshSpeechButtons } from '/assets/js/utils/speech.js';
 import { renderPracticeSyllables } from '/assets/js/utils/practice-syllables.js';
+import { initGifExport } from '/assets/js/gif-export-dialog.js';
 import { applyPracticePreset } from '/assets/js/utils/practice-preset.js';
 
 function renderPhraseSpeechActions(characters, showMandarin, showCantonese) {
@@ -2125,4 +2126,10 @@ $(function() {
       updatePdfLink();
     });
 	}
+});
+
+initGifExport({
+  getCharacters: () => convertText($('#character-select').val().trim(), getScriptType()),
+  getSpeed: () => strokeSpeedFactor,
+  getOutline: () => shouldShowOutline('animation')
 });

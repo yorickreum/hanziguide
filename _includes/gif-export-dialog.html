@@ -1,0 +1,34 @@
+{% assign t = site.data.translations[page.lang] %}
+<dialog class="gif-export-dialog" id="export-gif-dialog" aria-labelledby="export-gif-title" aria-describedby="export-gif-description">
+  <div class="gif-export-header">
+    <div>
+      <p class="gif-export-eyebrow">{{ t.export_gif_eyebrow }}</p>
+      <h2 id="export-gif-title">{{ t.export_gif_title }}</h2>
+    </div>
+    <button class="gif-export-close" id="close-export-gif-btn" type="button" aria-label="{{ t.export_gif_close }}">&times;</button>
+  </div>
+  <p id="export-gif-description" class="gif-export-description">{{ t.export_gif_help }}</p>
+  <div class="gif-export-preview-label">{{ t.export_gif_preview }}</div>
+  <div id="export-gif-preview" class="gif-export-preview" role="img" aria-label="{{ t.export_gif_preview }}"></div>
+  <div class="gif-export-settings">
+    <div class="gif-export-setting">
+      <div class="gif-export-setting-heading">
+        <label for="export-gif-speed">{{ t.export_gif_speed }}</label>
+        <output id="export-gif-speed-label" for="export-gif-speed">1×</output>
+      </div>
+      <input type="range" id="export-gif-speed" min="0.25" max="5" step="0.25" value="1" />
+      <div class="gif-export-speed-ends"><span>{{ t.export_gif_slower }}</span><span>{{ t.export_gif_faster }}</span></div>
+    </div>
+    <label class="gif-export-grid-option" for="export-gif-grid">
+      <span><strong>{{ t.export_gif_grid_title }}</strong><small>{{ t.export_gif_grid_help }}</small></span>
+      <input type="checkbox" id="export-gif-grid" />
+    </label>
+  </div>
+  <p id="export-gif-status" data-loading="{{ t.export_gif_loading }}" data-error="{{ t.export_gif_error }}" data-share-unsupported="{{ t.export_gif_share_unsupported }}" data-link-copied="{{ t.export_gif_link_copied }}" data-share-retry="{{ t.export_gif_share_retry }}" data-share-error="{{ t.export_gif_share_error }}" role="status" aria-live="polite"></p>
+  <button class="btn btn-link gif-export-copy-link" id="copy-export-link-btn" type="button" hidden>{{ t.export_gif_copy_link }}</button>
+  <div class="gif-export-actions">
+    <button class="btn btn-default" id="share-export-gif-btn" type="button"><i class="fas fa-share-alt" aria-hidden="true"></i> <span>{{ t.export_gif_share }}</span></button>
+    <button class="btn btn-primary" id="export-gif-btn" type="button"><i class="fas fa-download" aria-hidden="true"></i> {{ t.export_gif_download_short }}</button>
+  </div>
+</dialog>
+

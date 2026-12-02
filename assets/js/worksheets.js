@@ -1,3 +1,4 @@
+import { initGifExport } from '/assets/js/gif-export-dialog.js';
 import { worksheetCharacters } from '/assets/js/utils/worksheet-input.js';
 import { getCharsFromHash } from '/assets/js/utils/storage.js';
 import { buildStrokeDiagramSvg, saveHanziPracticePdf, getPronunciationLine } from '/assets/js/hanzi_practice_pdf.js?v=reading-options-1';
@@ -113,3 +114,11 @@ document.getElementById('worksheet-form').addEventListener('submit', async event
 const shared = getCharsFromHash();
 if (shared) input.value = shared;
 preview();
+
+initGifExport({
+  getCharacters: () => {
+    const characters = worksheetCharacters(input.value);
+    if (characters.length > 6) throw new Error('Use up to 6 characters for an animated GIF.');
+    return characters.join('');
+  }
+});

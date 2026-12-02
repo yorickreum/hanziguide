@@ -35,7 +35,9 @@ adsense: false
         <div class="worksheet-actions">
           <button class="btn btn-default" id="worksheet-preview-button" type="button">Update preview</button>
           <button class="btn btn-primary" id="worksheet-download" type="submit">Download PDF</button>
+          <button class="btn btn-default" id="open-export-gif-btn" type="button"><i class="fas fa-download" aria-hidden="true"></i> Download animated GIF</button>
         </div>
+        <p class="text-muted">Animated GIFs support up to 6 characters at a time.</p>
         <p id="worksheet-status" role="status" aria-live="polite"></p>
       </form>
       <noscript><p>Enable JavaScript to preview characters and create a PDF in your browser. You can still read the examples and writing tips below.</p></noscript>
@@ -84,3 +86,5 @@ adsense: false
     <p>Some rare characters have no stroke data. Try the characters separately to identify the missing one. If the download fails, your input stays in the form so you can edit and retry.</p>
   </section>
 </main>
+
+{% include gif-export-dialog.html %}
